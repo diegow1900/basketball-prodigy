@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es" data-idioma="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Basketball Prodigy</title>
+<meta name="description" content="Tu carrera de basket en pixel art, de la prueba a los 17 al retiro. Próximamente en iPhone y iPad.">
+<meta property="og:title" content="Basketball Prodigy">
+<meta property="og:description" content="Tu carrera de basket, jugada tiro por tiro. Próximamente en iPhone y iPad.">
+<meta property="og:url" content="https://diegow1900.github.io/basketball-prodigy/">
+<meta property="og:image" content="https://diegow1900.github.io/basketball-prodigy/img/portada.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://diegow1900.github.io/basketball-prodigy/">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css">
+<script>var I;try{I=localStorage.getItem('idioma')}catch(e){}I=I||((navigator.language||'').toLowerCase().indexOf('es')===0?'es':'en');document.documentElement.lang=document.documentElement.dataset.idioma=I</script>
+<style>
+/* Portada: la clavada llena la pantalla; el nombre va donde hay grada oscura */
+.portada{padding:0;min-height:min(82vh,820px);display:flex;align-items:flex-end;overflow:hidden;background:#12080d}
+.portada .foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,12,26,.95) 0,rgba(10,12,26,.78) 34%,rgba(10,12,26,0) 62%),linear-gradient(0deg,var(--tinta) 0,rgba(10,12,26,0) 22%)}
+.portada .dicho{position:relative;z-index:1;padding:40px var(--lado) clamp(40px,7vw,88px);max-width:760px;display:grid;gap:20px;justify-items:start}
+.portada h1 img{width:min(100%,560px);filter:drop-shadow(0 8px 0 rgba(0,0,0,.6))}
+.portada p{font-size:clamp(1.12rem,1.7vw,1.35rem);max-width:27em;text-wrap:pretty}
+@media(max-width:760px){
+ .portada{flex-direction:column;align-items:stretch;min-height:0}
+ .portada .foto{position:static;height:min(96vw,58vh);object-position:56% 30%}
+ .portada::after{background:linear-gradient(0deg,var(--tinta) 0,var(--tinta) 30%,rgba(10,12,26,0) 62%)}
+ .portada .dicho{margin-top:-84px;padding-top:0}
+}
+
+/* El tiro */
+.tiro{padding-top:32px}
+.tiro .cabeza{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:flex-end;margin-bottom:26px}
+.juego{position:relative;max-width:min(1280px,max(640px,calc((100svh - 390px)*1.78)));margin:0 auto;border:6px solid var(--crema);outline:6px solid #000;background:#000;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-touch-callout:none}
+.juego canvas{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:44% 50%;cursor:pointer}
+.marcador{position:absolute;left:12px;top:12px;display:flex;font:48px/1 var(--alta);box-shadow:0 0 0 5px #000;font-variant-numeric:tabular-nums}
+.marcador span{padding:6px 10px 2px;background:#000;color:#fff}
+.marcador .a{background:#e03b3d}.marcador .b{background:#0d2442}.marcador .q{background:var(--amarillo);color:#000}.marcador .t{background:#fff;color:#000}
+.racha{position:absolute;right:12px;top:12px;font:32px/1 var(--alta);background:#000;color:var(--amarillo);padding:8px 10px 4px}
+.aviso{position:absolute;left:73%;top:58%;transform:translate(-50%,-50%) rotate(-4deg);font:64px/1 var(--alta);padding:10px 18px 4px;box-shadow:6px 6px 0 #000;white-space:nowrap;visibility:hidden;pointer-events:none}
+.aviso.ver{visibility:visible;animation:cae .22s steps(4)}
+@keyframes cae{from{transform:translate(-50%,-50%) rotate(-4deg) scale(1.8)}}
+.mando{display:grid;grid-template-columns:1fr auto;gap:0;align-items:stretch;background:#000;border-top:6px solid var(--crema)}
+.medidor{position:relative;min-height:72px;background:repeating-linear-gradient(90deg,#1d2445 0 14px,#141a36 14px 16px);overflow:hidden}
+.medidor .verde{position:absolute;top:0;bottom:0;background:var(--verde)}
+.medidor .va{position:absolute;top:0;bottom:0;left:0;width:0;background:rgba(255,207,46,.78);border-right:8px solid #fff}
+.mando .boton{box-shadow:none;border-bottom-width:8px;min-width:290px;touch-action:none}
+.juego .confeti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-width:760px){.juego{max-width:none;margin:0 calc(var(--lado)*-1);border-width:6px 0}.juego canvas{aspect-ratio:5/6}.mando{grid-template-columns:1fr}.mando .boton{min-width:0;padding:20px}.medidor{min-height:52px}.marcador{font-size:32px}.racha{font-size:32px;top:56px;right:auto;left:8px}.marcador{left:8px;top:8px}.aviso{left:68%;top:55%;font-size:48px}}
+
+/* El camino: las edades mandan el orden */
+.camino{background:linear-gradient(180deg,#1b0f3c,#2b1650 55%,var(--tinta))}
+.etapas{list-style:none;padding:0;margin:44px 0 0;display:grid;gap:0}
+.etapas li{display:grid;grid-template-columns:minmax(150px,230px) minmax(0,1fr) minmax(0,1.15fr);gap:18px 40px;align-items:center;padding:26px 0;border-top:4px solid rgba(246,240,226,.18)}
+.etapas .edad{font:96px/.9 var(--alta);color:var(--amarillo)}
+.etapas h3{font:48px/1 var(--alta);text-transform:uppercase;font-weight:400;margin-bottom:6px}
+.etapas figure{margin:0;border:5px solid var(--crema);outline:5px solid #000;overflow:hidden;background:#000}
+.etapas figure img{width:100%}
+.etapas .edad{text-transform:uppercase}
+.etapas .mono{border:0;outline:0;background:none;height:250px;display:flex;justify-content:center}
+.etapas .mono img{image-rendering:pixelated;width:auto;height:468px;max-width:none;filter:drop-shadow(12px 8px 0 rgba(0,0,0,.45))}
+.etapas .sin{padding-bottom:0}
+@media(max-width:860px){.etapas li{grid-template-columns:78px minmax(0,1fr);gap:18px 16px}.etapas figure{grid-column:1/-1}.etapas .edad{font-size:64px}}
+
+/* Los 60 equipos: la sección entera se pinta del equipo que escoges */
+.equipos{background:var(--c1,#16307a);transition:background-color .25s;overflow:hidden}
+.equipos::before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(0,0,0,.3) 30%,transparent 32%) 0 0/14px 14px;-webkit-mask:linear-gradient(90deg,#000,transparent 70%);mask:linear-gradient(90deg,#000,transparent 70%)}
+.vestidor{position:relative;display:grid;grid-template-columns:minmax(240px,380px) minmax(0,1fr);gap:28px 56px;align-items:end}
+.quien{display:grid;justify-items:center;gap:0}
+.quien .tu{image-rendering:pixelated;background-image:url(img/uniformes.webp);background-repeat:no-repeat;filter:drop-shadow(14px 10px 0 rgba(0,0,0,.4))}
+.quien .placa{width:100%;background:var(--tinta);border-left:12px solid var(--c2,#fff);padding:12px 14px 8px;position:relative;min-height:92px}
+.quien .placa b{display:block;font:48px/1 var(--alta);font-weight:400;text-transform:uppercase}
+.quien .placa span{color:var(--gris)}
+.ligas{display:flex;gap:6px;margin:26px 0 12px}
+.ligas button{font:32px/1 var(--alta);text-transform:uppercase;padding:10px 16px 6px;min-height:48px;border:0;background:var(--tinta);color:var(--crema);cursor:pointer}
+.ligas button[aria-pressed=true]{background:var(--amarillo);color:var(--tinta)}
+.escudos{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:820px}
+.escudos button{aspect-ratio:1;border:4px solid var(--tinta);padding:0;cursor:pointer;background:var(--f);display:grid;place-items:center;min-width:0}
+.escudos button i{display:block;width:48px;height:48px;image-rendering:pixelated;background:url(img/escudos.webp) no-repeat;background-size:720px 192px}
+.escudos button:hover{border-color:var(--crema)}
+.escudos button[aria-pressed=true]{border-color:var(--amarillo);box-shadow:0 0 0 4px var(--tinta)}
+@media(max-width:1240px){.escudos{grid-template-columns:repeat(6,minmax(0,64px))}}
+@media(max-width:860px){.vestidor{grid-template-columns:1fr;gap:0}.vestidor>div:last-child{display:contents}.vestidor .titulo{order:-1;margin-bottom:28px}.escudos{grid-template-columns:repeat(6,1fr);gap:4px}.escudos button{border-width:3px}.escudos button i{width:40px;height:40px;background-size:600px 160px}}
+
+/* Sube tu nivel */
+.crece{background:var(--noche);overflow:hidden}
+.crece .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:36px 56px;align-items:center}
+.pantalla{border:6px solid var(--crema);outline:6px solid #000;box-shadow:18px 22px 0 6px rgba(0,0,0,.45);background:#000}
+.pantalla img{width:100%}
+.retos{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.retos li{font:32px/1 var(--alta);text-transform:uppercase;background:var(--tinta);padding:9px 12px 5px}
+@media(max-width:860px){.crece .dos{grid-template-columns:1fr}}
+
+/* Trofeos sobre su repisa */
+.gana{background:repeating-conic-gradient(from 0deg at 64% 60%,#8d1020 0 7.5deg,#a51a2a 7.5deg 15deg);padding-bottom:0;overflow:hidden}
+.repisa{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:36px calc(var(--lado)*-1) 0;padding:0 var(--lado);border-bottom:14px solid var(--amarillo);background:linear-gradient(0deg,var(--tinta) 0 46px,transparent 46px)}
+.repisa img{image-rendering:pixelated;width:auto;height:auto;min-width:0;filter:drop-shadow(10px 6px 0 rgba(0,0,0,.35))}
+.repisa .yo{align-self:flex-end;margin-bottom:-10px}
+@media(max-width:860px){.repisa .chica{display:none}}
+
+/* Cierre */
+.cierre{display:grid;gap:22px;justify-items:start;background:var(--tinta)}
+.cierre .grande{font:clamp(64px,10vw,128px)/.95 var(--alta);text-transform:uppercase;text-wrap:balance}
+.datos{display:flex;flex-wrap:wrap;gap:8px 34px;padding:0;margin:0;list-style:none;font-size:1.08rem}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.enlace{font:32px/1 var(--alta);text-transform:uppercase;color:var(--crema);border:4px solid var(--crema);padding:13px 18px 9px;text-decoration:none}
+.enlace:hover{background:var(--crema);color:var(--tinta)}
+@media(max-width:370px){.cierre>*{min-width:0}.cierre{grid-template-columns:minmax(0,1fr)}.cierre .grande{font-size:48px}.enlace{padding:13px 10px 9px}.marcador span{padding:6px 6px 2px}.boton{font-size:32px}.etapas h3{font-size:32px}}
+</style>
+</head>
+<body>
+<a class="salta" href="#todo"><span class="es">Ir al contenido</span><span class="en">Skip to content</span></a>
+<header class="barra">
+ <a class="marca" href="#todo" aria-label="Basketball Prodigy"><img src="img/logo.webp" width="385" height="127" alt="Basketball Prodigy"></a>
+ <a class="liga" href="#camino"><span class="es">Carrera</span><span class="en">Career</span></a>
+ <a class="liga" href="#equipos"><span class="es">Equipos</span><span class="en">Teams</span></a>
+ <a class="liga fija" href="soporte/"><span class="es">Soporte</span><span class="en">Support</span></a>
+ <div class="idioma" role="group" aria-label="Idioma / Language"><button type="button" data-a="es">ES</button><button type="button" data-a="en">EN</button></div>
+</header>
+
+<main id="todo">
+<section class="portada">
+ <img class="foto" src="img/portada.webp" width="1920" height="1440" alt="" fetchpriority="high">
+ <div class="dicho">
+  <h1><img src="img/logo.webp" width="385" height="127" alt="Basketball Prodigy"></h1>
+  <p class="es">Empiezas a los 17 en una prueba. Terminas con tu jersey en lo alto del estadio, si te alcanza. Cada partido lo juegas tú.</p>
+  <p class="en">You start at 17 in a tryout. You end with your jersey in the rafters, if you're good enough. Every game is yours to play.</p>
+  <a class="boton" href="#tiro"><span class="es">Tira uno ahora</span><span class="en">Take a shot now</span></a>
+  <span class="letrero"><span class="es">Próximamente en iPhone y iPad</span><span class="en">Coming soon to iPhone and iPad</span></span>
+ </div>
+</section>
+
+<section class="tiro" id="tiro">
+ <div class="cabeza">
+  <h2 class="titulo">
+   <img class="px es" src="img/t_tiro_es_a.webp" alt="Este tiro"><img class="px es" src="img/t_tiro_es_b.webp" alt="es tuyo">
+   <img class="px en" src="img/t_tiro_en_a.webp" alt="Last shot"><img class="px en" src="img/t_tiro_en_b.webp" alt="is yours">
+  </h2>
+  <p class="entrada es">Vas abajo por uno y quedan dos segundos. Mantén apretado y suelta en el verde, igual que en el juego.</p>
+  <p class="entrada en">You're down one with two seconds left. Hold, then release in the green, just like in the game.</p>
+ </div>
+ <div class="juego" id="juego">
+  <canvas id="cancha" width="1280" height="720" role="img" aria-label="Triple / Three-pointer"></canvas>
+  <canvas class="confeti" id="confeti" width="320" height="180" aria-hidden="true"></canvas>
+  <div class="marcador" aria-hidden="true"><span class="a">POR</span><span id="pts">98</span><span class="b">MSP</span><span>99</span><span class="q">Q4</span><span class="t" id="reloj">0:02</span></div>
+  <div class="racha" id="racha" hidden></div>
+  <div class="aviso" id="aviso" role="status"></div>
+  <div class="mando">
+   <div class="medidor" aria-hidden="true"><div class="verde" id="verde"></div><div class="va" id="va"></div></div>
+   <button class="boton" id="tirar" type="button"></button>
+  </div>
+ </div>
+</section>
+
+<section class="camino" id="camino">
+ <h2 class="titulo">
+  <img class="px es" src="img/t_camino_es_a.webp" alt="De novato"><img class="px es" src="img/t_camino_es_b.webp" alt="a leyenda">
+  <img class="px en" src="img/t_camino_en_a.webp" alt="From rookie"><img class="px en" src="img/t_camino_en_b.webp" alt="to legend">
+ </h2>
+ <ol class="etapas">
+  <li><div class="edad">17</div>
+   <div><h3><span class="es">La prueba</span><span class="en">The tryout</span></h3><p class="es">Un día frente a los reclutadores. Lo que hagas ahí decide qué universidades te escriben.</p><p class="en">One day in front of the recruiters. What you do there decides which colleges come calling.</p></div>
+   <figure><img class="es" src="img/p_becas_es.webp" width="1280" height="591" alt="Pantalla para escoger universidad" loading="lazy"><img class="en" src="img/p_becas_en.webp" width="1280" height="589" alt="Pick your school screen" loading="lazy"></figure></li>
+  <li class="sin"><div class="edad">18</div>
+   <div><h3><span class="es">La universidad</span><span class="en">College</span></h3><p class="es">Te ganas los minutos, peleas tu conferencia y, si llegas, el torneo nacional de 68 equipos.</p><p class="en">Earn your minutes, fight for your conference and, if you make it, the 68-team national tournament.</p></div><figure class="mono"><img src="img/m_apunta.webp" width="62" height="156" alt="" loading="lazy"></figure></li>
+  <li><div class="edad"><span class="es">Pro</span><span class="en">Pro</span></div>
+   <div><h3><span class="es">Draft y playoffs</span><span class="en">Draft and playoffs</span></h3><p class="es">Combine, lotería y la noche del draft. Después, contratos, agente, marcas y series al mejor de 7.</p><p class="en">The combine, the lottery and draft night. Then contracts, an agent, sponsors and best-of-7 series.</p></div>
+   <figure><img class="es" src="img/p_menu_es.webp" width="1280" height="591" alt="Primera ronda de playoffs" loading="lazy"><img class="en" src="img/p_menu_en.webp" width="1280" height="589" alt="First round of the playoffs" loading="lazy"></figure></li>
+  <li class="sin"><div class="edad"><span class="es">Fin</span><span class="en">End</span></div>
+   <div><h3><span class="es">El retiro</span><span class="en">Retirement</span></h3><p class="es">Tus números quedan junto a los de las leyendas de la liga. Ahí se ve quién fuiste.</p><p class="en">Your numbers stand next to the league's legends. That's where you find out who you were.</p></div><figure class="mono"><img src="img/m_shh.webp" width="64" height="151" alt="" loading="lazy"></figure></li>
+ </ol>
+</section>
+
+<section class="equipos" id="equipos">
+ <div class="vestidor">
+  <div class="quien"><div class="tu" id="tu" role="img"></div><div class="placa" aria-live="polite"><b id="eqn"></b><span id="eqs"></span></div></div>
+  <div>
+   <h2 class="titulo">
+    <img class="px es" src="img/t_equipo_es_a.webp" alt="60 equipos"><img class="px es" src="img/t_equipo_es_b.webp" alt="un jersey">
+    <img class="px en" src="img/t_equipo_en_a.webp" alt="60 teams"><img class="px en" src="img/t_equipo_en_b.webp" alt="one jersey">
+   </h2>
+   <div class="ligas" role="group"><button type="button" data-l="0"><span class="es">Universidad</span><span class="en">College</span></button><button type="button" data-l="1">Pro</button></div>
+   <div class="escudos" id="escudos"></div>
+  </div>
+ </div>
+</section>
+
+<section class="crece">
+ <div class="dos">
+  <div>
+   <h2 class="titulo">
+    <img class="px es" src="img/t_crece_es_a.webp" alt="Sube tu"><img class="px es" src="img/t_crece_es_b.webp" alt="nivel">
+    <img class="px en" src="img/t_crece_en_a.webp" alt="Level up"><img class="px en" src="img/t_crece_en_b.webp" alt="your game">
+   </h2>
+   <p class="entrada es" style="margin-top:24px">Lo que haces en la cancha te da puntos para mejorar. Entre partidos hay ocho retos en la azotea.</p>
+   <p class="entrada en" style="margin-top:24px">What you do on the court earns points to improve. Between games, there are eight drills on the rooftop.</p>
+   <ul class="retos es"><li>Cinco puntos</li><li>Bandejas</li><li>Conos</li><li>Burla y anota</li><li>Deslizamientos</li><li>Rebotes</li><li>Pick and roll</li><li>Reta 3 vs 3</li></ul>
+   <ul class="retos en"><li>Five spots</li><li>Layups</li><li>Cones</li><li>Juke and score</li><li>Defensive slides</li><li>Rebounds</li><li>Pick and roll</li><li>3-on-3 pickup</li></ul>
+  </div>
+  <div class="pantalla"><img class="es" src="img/p_atributos_es.webp" width="1280" height="591" alt="Atributos de tu jugador" loading="lazy"><img class="en" src="img/p_atributos_en.webp" width="1280" height="589" alt="Your player's attributes" loading="lazy"></div>
+ </div>
+</section>
+
+<section class="gana">
+ <h2 class="titulo">
+  <img class="px es" src="img/t_gana_es_a.webp" alt="Ve por"><img class="px es" src="img/t_gana_es_b.webp" alt="todo">
+  <img class="px en" src="img/t_gana_en_a.webp" alt="Go win"><img class="px en" src="img/t_gana_en_b.webp" alt="it all">
+ </h2>
+ <div class="repisa" id="repisa"></div>
+</section>
+
+<section class="cierre">
+ <p class="grande"><span class="es">Próximamente en iPhone y iPad</span><span class="en">Coming soon to iPhone and iPad</span></p>
+ <ul class="datos es"><li>Gratis, con compras opcionales</li><li>Sin anuncios</li><li>Se juega sin internet</li><li>9 idiomas</li><li>iOS 16 o más nuevo</li></ul>
+ <ul class="datos en"><li>Free, with optional purchases</li><li>No ads</li><li>Plays offline</li><li>9 languages</li><li>iOS 16 or later</li></ul>
+ <div class="acciones"><a class="enlace" href="https://www.instagram.com/basketball_prodigy_bp/" rel="noopener">Instagram</a><a class="enlace" href="https://www.tiktok.com/@basketball_prodigy_bp" rel="noopener">TikTok</a></div>
+</section>
+</main>
+
+<footer class="pie">
+ <a href="soporte/"><span class="es">Soporte y preguntas</span><span class="en">Support and FAQ</span></a>
+ <a href="privacidad/"><span class="es">Aviso de privacidad</span><span class="en">Privacy policy</span></a>
+ <a href="mailto:basketballprodigy.bp@gmail.com">basketballprodigy.bp@gmail.com</a>
+</footer>
+<script src="tiro.js"></script><script src="equipos.js"></script><script src="pagina.js"></script>
+</body>
+</html>
