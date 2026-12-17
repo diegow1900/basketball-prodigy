@@ -45,6 +45,8 @@ section{position:relative;padding:clamp(56px,9vw,120px) var(--lado)}
 .hoja h1{margin:0 0 20px}
 .hoja h2{font:32px/1.05 var(--alta);text-transform:uppercase;color:var(--amarillo);margin:36px 0 12px}
 .hoja p{margin:0 0 12px}
+.hoja ul{margin:0 0 12px;padding-left:1.2em}
+.hoja li{margin:0 0 6px}
 .correo{display:block;background:var(--amarillo);color:var(--tinta);font-weight:700;text-decoration:none;text-align:center;padding:16px 10px;overflow-wrap:anywhere;border-bottom:6px solid #b98f10;margin:18px 0}
 .nota{color:var(--gris)}
 details{background:var(--noche);border-left:6px solid var(--amarillo);margin:8px 0}
